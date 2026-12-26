@@ -93,9 +93,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .three li{list-style:none}
 .three .pic{border:4px solid #1b1817;border-radius:18px;overflow:hidden;aspect-ratio:4/5;background:#322e30}
 .three video{display:block;width:100%;height:100%;object-fit:cover;image-rendering:auto}.three video[src*=duel]{transform:scale(1.05);transform-origin:50% 100%}
-.three .fan{background:var(--orange);position:relative}.fan img{position:absolute;left:50%;top:50%;width:46%;height:auto;margin:-41% 0 0 -23%;transform:translate(var(--x),var(--y)) rotate(var(--a));transition:transform .16s}
-.fan img:nth-child(1){--x:-62%;--y:-12%;--a:-16deg}.fan img:nth-child(2){--x:58%;--y:-16%;--a:14deg}.fan img:nth-child(3){--x:0%;--y:2%;--a:-3deg;z-index:2;width:54%;margin:-46% 0 0 -27%}.fan img:nth-child(4){--x:-50%;--y:46%;--a:-7deg;z-index:1}.fan img:nth-child(5){--x:52%;--y:44%;--a:9deg;z-index:1}
-@media(hover:hover){.fan img:hover{z-index:3;transform:translate(var(--x),calc(var(--y) - 4%)) rotate(0) scale(1.06)}}
 .three h3{font-size:clamp(22px,2.3vw,31px);margin:18px 0 0}
 .men{background:#1b1817;border-block:4px solid #1b1817;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
 .men li{list-style:none;background:var(--c);padding:20px 16px 26px;text-align:center;overflow:hidden}
@@ -219,9 +216,9 @@ button{font:inherit;color:inherit;cursor:pointer}
   <li class="secret"><canvas data-src="q2" width="180" height="184" aria-hidden="true"></canvas><h4 aria-label="비공개 인물 2">???</h4></li>
  </ul>
  <ul class="three">
-  <li><div class="pic"><video src="img/alley.mp4" poster="img/alley.webp" width="720" height="900" muted loop playsinline preload="none" aria-label="골목에서 몰려온 패거리를 한꺼번에 날려 버리는 게임 화면"></video></div><h3 data-en="Clear out the whole gang.">몰려오는 패거리를 쓸어버리자.</h3></li>
-  <li><div class="pic"><video src="img/duel.mp4" poster="img/duel.webp" width="720" height="882" muted loop playsinline preload="none" aria-label="후드가 돌려차기와 슈퍼맨 펀치로 원펀치를 쓰러뜨리는 1대1 게임 화면"></video></div><h3 data-en="Take on the town boss, one on one.">동네 보스와 1대1로 붙자.</h3></li>
-  <li><div class="pic fan"><img src="img/card-liver.webp" width="371" height="545" alt="리버 블로 카드" loading="lazy"><img src="img/card-roundhouse.webp" width="371" height="545" alt="돌려차기 카드" loading="lazy"><img src="img/card-superman.webp" width="371" height="545" alt="슈퍼맨 펀치 카드" loading="lazy"><img src="img/card-gazelle.webp" width="371" height="545" alt="개즐 펀치 카드" loading="lazy"><img src="img/card-bellykick.webp" width="371" height="545" alt="배 걷어차기 카드" loading="lazy"></div><h3 data-en="Learn moves from other schools.">다른 유파의 기술을 배워 보자.</h3></li>
+  <li><div class="pic"><video src="img/alley2.mp4" poster="img/alley2.webp" width="720" height="900" muted loop playsinline preload="none" aria-label="골목에서 몰려온 패거리를 한꺼번에 날려 버리는 게임 화면"></video></div><h3 data-en="Clear out the whole gang.">몰려오는 패거리를 쓸어버리자.</h3></li>
+  <li><div class="pic"><video src="img/duel2.mp4" poster="img/duel2.webp" width="720" height="882" muted loop playsinline preload="none" aria-label="시라소니의 발차기, 불곰의 메치기, 후드의 주먹으로 상대를 쓰러뜨리는 1대1 게임 화면"></video></div><h3 data-en="Take on the town boss, one on one.">동네 보스와 1대1로 붙자.</h3></li>
+  <li><div class="pic"><video src="img/cards.mp4" poster="img/cards.webp" width="720" height="900" muted loop playsinline preload="none" aria-label="기술 카드 세 장을 골라 상대와 부딪치는 카드 대전 게임 화면"></video></div><h3 data-en="Learn moves from other schools.">다른 유파의 기술을 배워 보자.</h3></li>
  </ul>
 </section>
 </main>
@@ -413,11 +410,15 @@ function letters(dt){
 stage.addEventListener('pointerdown',hit);$('#hit').onclick=hit;
 
 /* 동네 이어달리기: 여덟 동네를 끝없이 잇고, 기다리던 다음 사람이 이어받아 달린다. 층 높이와 속도는 게임 값 그대로 */
-const cv=$('#road'),cx=cv.getContext('2d'),scene=$('#scene'),P=3048,SPOT=300,GAP=110,SPEED=470,STRIDE=294,JOIN=640;
+const cv=$('#road'),cx=cv.getContext('2d'),scene=$('#scene'),P=3048,SPOT=300,SPEED=470,STRIDE=294,JOIN=640;
 const RUN=[['cheonho','hero','#00123f'],['wangsimni','punch','#93c1fd'],['chungmuro','grappler','#8fa2b5'],['hongdae','kick','#150933'],['ansan','guard','#5e4f8c',93,76],['mullae','counter','#8d7451'],['yongsan','evade','#3e5974'],['hapjeong','combo','#5bb5fd']];
+/* 카메라 바로 앞을 지나는 물건: 자리와 빠르기는 게임 값 그대로 */
+const FRONT={cheonho:[['f1',284,481,2.1],['f2',1106,-159,2.7],['f3',1593,528,2.1],['f4',2707,481,2.1],['f2',4283,-159,2.7],['f5',4609,499,2.1]],wangsimni:[['f1',285,481,2.1],['f2',1106,-159,2.7],['f3',1555,528,2.1],['f4',2802,481,2.1],['f2',4283,-159,2.7],['f5',4629,499,2.1]],chungmuro:[['f1',265,481,2.1],['f2',1106,-159,2.7],['f3',1553,528,2.1],['f4',2806,481,2.1],['f2',4283,-159,2.7],['f5',4602,499,2.1]],hongdae:[['f1',243,481,2.1],['f2',1106,-159,2.7],['f3',1596,528,2.1],['f4',2794,481,2.1],['f2',4283,-159,2.7],['f5',4588,499,2.1]],ansan:[['f1',294,448,2.1],['f2',1117,-159,2.7],['f3',1536,448,2.1],['f4',2771,448,2.1],['f2',4294,-159,2.7],['f5',4596,448,2.1]],mullae:[['f1',270,481,2.1],['f2',1106,-159,2.7],['f3',1566,528,2.1],['f4',2752,481,2.1],['f2',4283,-159,2.7],['f5',4605,499,2.1]],yongsan:[['f1',281,481,2.1],['f2',1106,-159,2.7],['f3',1549,528,2.1],['f4',2757,481,2.1],['f2',4283,-159,2.7],['f5',4604,499,2.1]],hapjeong:[['f1',287,481,2.1],['f2',1106,-159,2.7],['f3',1555,528,2.1],['f4',2751,481,2.1],['f2',4283,-159,2.7],['f5',4622,499,2.1]]};
+/* 출발 동작 칸 수와, 이어지는 달리기의 첫 칸 */
+const GO={hero:[3,.875],punch:[4,.875],grappler:[4,.375],kick:[4,.375],guard:[5,.375],counter:[4,.375],evade:[4,0],combo:[3,.5]};
 const EVADE=[67,66,67,67,33,67,66,67,67,33,33],mod=(a,n)=>((a%n)+n)%n;
 const pics={},pic=s=>pics[s]??=Object.assign(new Image(),{src:`img/${s}.webp`}),ok=i=>i.complete&&i.naturalWidth;
-const warm=k=>{const[t,m]=RUN[mod(k,8)];for(let i=1;i<6;i++)pic(t+i);pic(m+'_idle');pic(m+'_run');pic(`j${mod(k,8)}g`);pic(`j${mod(k,8)}w`)};
+const warm=k=>{const[t,m]=RUN[mod(k,8)];for(let i=1;i<6;i++)pic(t+i);pic(m+'_idle');pic(m+'_run');pic(m+'_go');for(let i=1;i<6;i++)pic(`${t}_f${i}`);pic(`j${mod(k,8)}g`);pic(`j${mod(k,8)}w`)};
 let cam=0,vis=false,halted=false,sceneW=0,who=-1;
 function sizeRoad(){const r=scene.getBoundingClientRect(),z=r.height/(r.width<620?520:560);cv.width=Math.ceil(r.width/z);cv.height=Math.ceil(r.height/z);sceneW=cv.width}
 /* 하늘과 먼 건물은 거울처럼 이어 붙여 끝이 없게 한다 */
@@ -427,6 +428,7 @@ const idleF=(m,now)=>calm.matches?0:Math.floor(now/90)%(((pic(m+'_idle').natural
 const runF=(m,d)=>{const u=mod(d,STRIDE)/STRIDE;if(m==='evade'){let a=u*634,k=0;while(k<10&&a>=EVADE[k])a-=EVADE[k++];return k}return Math.floor(u*(m==='combo'?6:8))};
 function road(now,dt){
  const w=sceneW,h=cv.height,top=h-625,fy=430+top,px=w*(w<520?.42:.4)-128;
+ const GAP=Math.max(110,Math.min(260,w*.58-70)); /* 앞사람이 이만큼 다가오면 다음 사람이 출발한다 */
  const leg=mod(cam+px-SPOT+GAP,P),up=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
  if(!halted&&!calm.matches)cam+=SPEED*(.84+.4*up(leg/1100)-.4*up((leg-P+600)/600))*dt; /* 이어받은 사람은 점점 빨라진다 */
  const first=Math.floor(cam/P),last=Math.floor((cam+w)/P);cx.imageSmoothingEnabled=false;
@@ -441,14 +443,18 @@ function road(now,dt){
  /* 동네와 동네를 잇는 구간 (담과 바닥을 미리 이어 둔 그림) */
  for(let k=Math.max(1,first);k<=last+1;k++){const x=Math.round(k*P-cam)-JOIN;if(x>=w||x+2*JOIN<=0)continue;const n=mod(k-1,8),g=pic(`j${n}g`),i=pic(`j${n}w`);if(ok(g))cx.drawImage(g,x,top+364);if(ok(i))cx.drawImage(i,x,top)}
  const me=cam+px,cur=Math.floor((me-SPOT+GAP)/P),m=RUN[mod(cur,8)][1],go=me-(cur*P+SPOT-GAP);
- const lead=GAP*(1-Math.min(1,go/620))**2;
+ const lead=GAP*(1-Math.min(1,go/(GAP*2)))**2; /* 제자리에서 출발해 앞사람과 같은 빠르기가 될 때까지 */
  const still=calm.matches||halted,nm=RUN[mod(cur+1,8)][1],nxt=(cur+1)*P+SPOT-cam;if(nxt<w)body(nm,'idle',idleF(nm,now),nxt,fy);
  /* 넘겨준 사람은 멈추지 않고 달리면서 조금씩 처져 화면 밖으로 밀려난다 */
- if(cur>0){const b=RUN[mod(cur-1,8)][1],lag=go<700?go*go*.0004:196+(go-700)*.56,x=px-lag;if(x>-256)body(b,still?'idle':'run',still?idleF(b,now):runF(b,P+go-lag),x,fy)}
- body(m,calm.matches||halted?'idle':'run',calm.matches||halted?idleF(m,now):runF(m,go+lead),px+lead,fy);
- if(cur!==who){who=cur;named();warm(cur);warm(cur+1)}
+ if(cur>0){const b=RUN[mod(cur-1,8)][1],lag=go<700?go*go*.0004:196+(go-700)*.56,x=px-lag;if(x>-256)body(b,still?'idle':'run',still?idleF(b,now):runF(b,P+go-lag+GO[b][1]*STRIDE),x,fy)}
+ const rise=cur>0?go/(GAP*.85):1,[gn,gf]=GO[m];
+ if(still)body(m,'idle',idleF(m,now),px+lead,fy);else if(rise<1&&ok(pic(m+'_go')))body(m,'go',Math.floor(rise*gn),px+lead,fy);else body(m,'run',runF(m,go+lead-(cur>0?GAP*.33:0)+gf*STRIDE),px+lead,fy);
+ for(let k=first-1;k<=last;k++){if(k<0)continue;const[t]=RUN[mod(k,8)];for(const[f,x0,y,s]of FRONT[t]){const x=Math.round(x0-(cam-k*P)*s),i=pic(t+'_'+f);if(x<w&&x>-480&&ok(i))cx.drawImage(i,x,top+y)}}
+ if(cur!==who){who=cur;swap();warm(cur);warm(cur+1)}
 }
 const named=()=>{if(who<0)return;const h=$(`.men canvas[data-src=${RUN[mod(who,8)][1]}]`).nextElementSibling;$('#who').textContent=en?h.dataset.en.split(', ').reverse().join(' '):h.textContent};
+/* 이름표도 앞 이름이 물러난 뒤 다음 이름이 들어온다 */
+const swap=()=>{const e=$('#who');if(!e.textContent||calm.matches||!e.animate)return named();e.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateX(-18px)'}],{duration:220,easing:'ease-in'}).onfinish=()=>{named();e.animate([{opacity:0,transform:'translateX(18px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'})}};
 $('#lang').addEventListener('click',named);
 $('#stop').onclick=e=>{halted=!halted;e.currentTarget.setAttribute('aria-pressed',halted)};if(calm.matches)$('#stop').hidden=true;
 
