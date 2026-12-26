@@ -93,7 +93,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .three li{list-style:none}
 .three .pic{border:4px solid #1b1817;border-radius:18px;overflow:hidden;aspect-ratio:4/5;background:#322e30}
 .three video{display:block;width:100%;height:100%;object-fit:cover;image-rendering:auto}.three video[src*=duel]{transform:scale(1.05);transform-origin:50% 100%}
-.three h3{font-size:clamp(22px,2.3vw,31px);margin:18px 0 0}
+.three .fan{background:var(--orange);position:relative}.fan img{position:absolute;left:50%;top:50%;width:46%;height:auto;margin:-41% 0 0 -23%;transform:translate(var(--x),var(--y)) rotate(var(--a));transition:transform .16s}
+.fan img:nth-child(1){--x:-62%;--y:-12%;--a:-16deg}.fan img:nth-child(2){--x:58%;--y:-16%;--a:14deg}.fan img:nth-child(3){--x:0%;--y:2%;--a:-3deg;z-index:2;width:54%;margin:-46% 0 0 -27%}.fan img:nth-child(4){--x:-50%;--y:46%;--a:-7deg;z-index:1}.fan img:nth-child(5){--x:52%;--y:44%;--a:9deg;z-index:1}
+@media(hover:hover){.fan img:hover{z-index:3;transform:translate(var(--x),calc(var(--y) - 4%)) rotate(0) scale(1.06)}}
+.three h3{font-family:"Pretendard Variable",sans-serif;font-weight:800;font-size:clamp(21px,2vw,28px);line-height:1.35;letter-spacing:-.02em;margin:18px 0 0}
 .men{background:#1b1817;border-block:4px solid #1b1817;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
 .men li{list-style:none;background:var(--c);padding:20px 16px 26px;text-align:center;overflow:hidden}
 .men canvas{display:block;margin:0 auto;image-rendering:pixelated;width:min(100%,360px);aspect-ratio:180/184}
@@ -218,7 +221,7 @@ button{font:inherit;color:inherit;cursor:pointer}
  <ul class="three">
   <li><div class="pic"><video src="img/alley2.mp4" poster="img/alley2.webp" width="720" height="900" muted loop playsinline preload="none" aria-label="골목에서 몰려온 패거리를 한꺼번에 날려 버리는 게임 화면"></video></div><h3 data-en="Clear out the whole gang.">몰려오는 패거리를 쓸어버리자.</h3></li>
   <li><div class="pic"><video src="img/duel3.mp4" poster="img/duel3.webp" width="720" height="882" muted loop playsinline preload="none" aria-label="시라소니의 발차기, 불곰의 메치기, 후드의 주먹으로 상대를 쓰러뜨리는 1대1 게임 화면"></video></div><h3 data-en="Take on the town boss, one on one.">동네 보스와 1대1로 붙자.</h3></li>
-  <li><div class="pic"><video src="img/cards2.mp4" poster="img/cards2.webp" width="720" height="900" muted loop playsinline preload="none" aria-label="기술 카드 세 장을 골라 상대와 부딪치는 카드 대전 게임 화면"></video></div><h3 data-en="Learn moves from other schools.">다른 유파의 기술을 배워 보자.</h3></li>
+  <li><div class="pic fan"><img src="img/card-liver.webp" width="371" height="545" alt="리버 블로 카드" loading="lazy"><img src="img/card-roundhouse.webp" width="371" height="545" alt="돌려차기 카드" loading="lazy"><img src="img/card-superman.webp" width="371" height="545" alt="슈퍼맨 펀치 카드" loading="lazy"><img src="img/card-gazelle.webp" width="371" height="545" alt="개즐 펀치 카드" loading="lazy"><img src="img/card-bellykick.webp" width="371" height="545" alt="배 걷어차기 카드" loading="lazy"></div><h3 data-en="Learn moves from other schools.">다른 유파의 기술을 배워 보자.</h3></li>
  </ul>
 </section>
 </main>
